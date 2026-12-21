@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
   FiCode,
   FiDatabase,
@@ -97,37 +97,40 @@ export default function Skills({ skills }) {
         layout
         className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"
       >
-        {filtered.map((skill, idx) => {
-          const meta = CATEGORY_META[skill.category] || CATEGORY_META.framework
-          const Icon = meta.icon
-          return (
-            <motion.div
-              layout
-              key={skill.name}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.25, delay: Math.min(idx * 0.03, 0.25) }}
-              whileHover={{ y: -3 }}
-              className="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-zinc-900/50 border border-zinc-800/80 hover:border-zinc-700 hover:bg-zinc-900 transition-all"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center shrink-0">
-                  <Icon size={15} className={meta.color} />
+        <AnimatePresence mode="popLayout">
+          {filtered.map((skill, idx) => {
+            const meta = CATEGORY_META[skill.category] || CATEGORY_META.framework
+            const Icon = meta.icon
+            return (
+              <motion.div
+                layout
+                key={skill.name}
+                initial={{ opacity: 0, y: 12, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.25, delay: Math.min(idx * 0.025, 0.2) }}
+                whileHover={{ y: -3, scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+                className="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-zinc-900/50 border border-zinc-800/80 hover:border-sky-500/30 hover:bg-zinc-900/90 hover:shadow-lg hover:shadow-sky-500/5 transition-all"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-zinc-950 border border-zinc-800 group-hover:border-zinc-700 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110">
+                    <Icon size={15} className={meta.color} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-zinc-100 truncate">
+                      {skill.name}
+                    </p>
+                    <p className="text-[11px] font-mono text-zinc-500 truncate">
+                      {meta.label}
+                    </p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-zinc-100 truncate">
-                    {skill.name}
-                  </p>
-                  <p className="text-[11px] font-mono text-zinc-500 truncate">
-                    {meta.label}
-                  </p>
-                </div>
-              </div>
-              <span className={`w-1.5 h-1.5 rounded-full ${meta.dot} opacity-60 group-hover:opacity-100 shrink-0`} />
-            </motion.div>
-          )
-        })}
+                <span className={`w-1.5 h-1.5 rounded-full ${meta.dot} opacity-60 group-hover:opacity-100 group-hover:scale-125 transition-all shrink-0`} />
+              </motion.div>
+            )
+          })}
+        </AnimatePresence>
       </motion.div>
     </section>
   )

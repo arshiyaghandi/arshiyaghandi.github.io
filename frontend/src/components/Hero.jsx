@@ -42,32 +42,52 @@ export default function Hero({ data, onCopy }) {
       {/* Subtle Engineering Grid + Radial Mask */}
       <div className="absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_75%_60%_at_50%_40%,#000_45%,transparent_100%)] pointer-events-none" />
 
-      {/* Ambient Glow */}
-      <div className="absolute top-1/4 left-1/4 w-[28rem] h-[28rem] bg-sky-500/8 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/5 w-[24rem] h-[24rem] bg-indigo-500/8 rounded-full blur-[120px] pointer-events-none" />
+      {/* Ambient Animated Glows */}
+      <motion.div
+        animate={{
+          x: [0, 30, -10, 0],
+          y: [0, -24, 14, 0],
+          scale: [1, 1.08, 0.96, 1],
+        }}
+        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-1/4 left-1/4 w-[28rem] h-[28rem] bg-sky-500/10 rounded-full blur-[120px] pointer-events-none"
+      />
+      <motion.div
+        animate={{
+          x: [0, -28, 16, 0],
+          y: [0, 22, -18, 0],
+          scale: [1, 0.95, 1.07, 1],
+        }}
+        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        className="absolute bottom-1/4 right-1/5 w-[24rem] h-[24rem] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none"
+      />
 
       <div className="max-w-5xl w-full mx-auto relative z-10">
         <div className="flex flex-col md:flex-row items-center gap-10 md:gap-14">
           {/* Profile Image Card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, scale: 0.88, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="shrink-0"
           >
             <motion.div
-              whileHover={{ y: -4 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+              whileHover={{ y: -5, scale: 1.02 }}
+              transition={{ type: 'spring', stiffness: 280, damping: 20 }}
               className="relative group"
             >
-              <div className="absolute -inset-1 rounded-3xl bg-gradient-to-br from-sky-500/30 via-blue-500/10 to-indigo-500/30 blur-md opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="relative w-44 h-44 md:w-56 md:h-56 rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl">
+              <motion.div
+                animate={{ opacity: [0.45, 0.8, 0.45], scale: [1, 1.03, 1] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute -inset-1.5 rounded-3xl bg-gradient-to-br from-sky-500/35 via-blue-500/15 to-indigo-500/35 blur-lg group-hover:opacity-100"
+              />
+              <div className="relative w-44 h-44 md:w-56 md:h-56 rounded-2xl overflow-hidden border border-zinc-700/80 group-hover:border-sky-400/50 bg-zinc-900 shadow-2xl transition-colors duration-300">
                 <img
-                  src="/images/profile.jpg"
+                  src="/images/profile.jpg?v=2"
                   alt={data.name}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
                 {data.location && (
                   <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center gap-1.5 text-[11px] font-mono text-zinc-200">
                     <FiMapPin size={12} className="text-sky-400 shrink-0" />
@@ -98,7 +118,7 @@ export default function Hero({ data, onCopy }) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.14 }}
-              className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-3"
+              className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-3 bg-gradient-to-r from-white via-zinc-100 to-sky-300 bg-clip-text text-transparent"
             >
               {data.name}
             </motion.h1>
@@ -140,21 +160,25 @@ export default function Hero({ data, onCopy }) {
               transition={{ delay: 0.32 }}
               className="flex flex-wrap items-center justify-center md:justify-start gap-3"
             >
-              <a
+              <motion.a
                 href="#projects"
-                className="px-5 py-2.5 bg-sky-500 hover:bg-sky-400 text-zinc-950 text-sm font-semibold rounded-xl transition-all shadow-lg shadow-sky-500/20 hover:shadow-sky-400/30"
+                whileHover={{ y: -2, scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                className="px-5 py-2.5 bg-sky-500 hover:bg-sky-400 text-zinc-950 text-sm font-semibold rounded-xl transition-colors shadow-lg shadow-sky-500/20 hover:shadow-sky-400/35"
               >
                 Explore Projects
-              </a>
+              </motion.a>
 
-              <button
+              <motion.button
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => onCopy(data.email, 'Email copied to clipboard')}
                 className="inline-flex items-center gap-2 px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-zinc-200 text-sm font-medium rounded-xl transition-colors cursor-pointer"
                 title={`Copy ${data.email}`}
               >
                 <FiCopy size={15} className="text-sky-400" />
                 <span>Copy Email</span>
-              </button>
+              </motion.button>
 
               <div className="flex items-center gap-2 ml-1">
                 {[
@@ -188,14 +212,18 @@ export default function Hero({ data, onCopy }) {
           transition={{ delay: 0.42, duration: 0.5 }}
           className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-14 pt-10 border-t border-zinc-800/70"
         >
-          {HIGHLIGHTS.map((item) => {
+          {HIGHLIGHTS.map((item, idx) => {
             const Icon = item.icon
             return (
-              <div
+              <motion.div
                 key={item.label}
-                className="flex items-center gap-4 p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/70 hover:border-zinc-700/80 transition-colors"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45 + idx * 0.08, duration: 0.4 }}
+                whileHover={{ y: -3 }}
+                className="group flex items-center gap-4 p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/70 hover:border-sky-500/30 hover:bg-zinc-900/70 transition-colors"
               >
-                <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 group-hover:border-sky-400/40 flex items-center justify-center text-sky-400 shrink-0 transition-transform duration-300 group-hover:scale-110">
                   <Icon size={18} />
                 </div>
                 <div>
@@ -209,7 +237,7 @@ export default function Hero({ data, onCopy }) {
                   </div>
                   <p className="text-xs text-zinc-500 mt-0.5">{item.detail}</p>
                 </div>
-              </div>
+              </motion.div>
             )
           })}
         </motion.div>

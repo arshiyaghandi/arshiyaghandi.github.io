@@ -4,6 +4,105 @@ import { FiGithub, FiArrowUpRight, FiLayers, FiX, FiExternalLink } from 'react-i
 
 const FEATURED_FILTERS = ['All', 'Kafka', 'Spring Boot', 'PostgreSQL', 'Docker']
 
+function ProjectCard({ project, index, onSelect }) {
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
+  const [isHovered, setIsHovered] = useState(false)
+
+  const techList = Array.isArray(project.tech)
+    ? project.tech
+    : project.tech
+    ? [project.tech]
+    : []
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    setMousePos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    })
+  }
+
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 24, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.94 }}
+      transition={{ duration: 0.35, delay: index * 0.05 }}
+      whileHover={{ y: -5 }}
+      whileTap={{ scale: 0.99 }}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onClick={() => onSelect(project)}
+      className="group relative flex flex-col justify-between p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 hover:border-sky-500/40 hover:bg-zinc-900/85 transition-all cursor-pointer overflow-hidden"
+    >
+      {/* Mouse-tracking spotlight glow */}
+      <div
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          opacity: isHovered ? 1 : 0,
+          background: `radial-gradient(380px circle at ${mousePos.x}px ${mousePos.y}px, rgba(56, 189, 248, 0.1), transparent 70%)`,
+        }}
+      />
+
+      <div className="relative z-10">
+        <div className="flex items-start justify-between gap-4 mb-4">
+          <div className="flex items-center gap-3">
+            <span className="w-9 h-9 rounded-xl bg-zinc-950 border border-zinc-800 group-hover:border-sky-500/40 group-hover:scale-105 flex items-center justify-center text-xs font-mono text-sky-400 transition-all">
+              0{index + 1}
+            </span>
+            <div>
+              <h3 className="text-lg font-semibold text-white group-hover:text-sky-300 transition-colors">
+                {project.title}
+              </h3>
+              {project.subtitle && (
+                <p className="text-xs font-mono text-zinc-500 mt-0.5">
+                  {project.subtitle}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="p-2 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-colors"
+              title={`Open ${project.title} on GitHub`}
+              aria-label={`Open ${project.title} on GitHub`}
+            >
+              <FiArrowUpRight
+                size={16}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+          )}
+        </div>
+
+        <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+          {project.description}
+        </p>
+      </div>
+
+      <div className="relative z-10 flex items-center justify-between gap-3 pt-4 border-t border-zinc-800/60">
+        <div className="flex flex-wrap gap-1.5">
+          {techList.map((t, i) => (
+            <span
+              key={i}
+              className="text-[11px] font-mono bg-zinc-950 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded-md group-hover:border-zinc-700/80 transition-colors"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+    </motion.article>
+  )
+}
+
 export default function Projects({ projects }) {
   const [selectedTech, setSelectedTech] = useState('All')
   const [activeProject, setActiveProject] = useState(null)
@@ -74,78 +173,16 @@ export default function Projects({ projects }) {
       </div>
 
       <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {filteredProjects.map((project, index) => {
-          const techList = Array.isArray(project.tech)
-            ? project.tech
-            : project.tech
-            ? [project.tech]
-            : []
-
-          return (
-            <motion.article
-              layout
+        <AnimatePresence mode="popLayout">
+          {filteredProjects.map((project, index) => (
+            <ProjectCard
               key={project.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.06 }}
-              whileHover={{ y: -4 }}
-              onClick={() => setActiveProject(project)}
-              className="group relative flex flex-col justify-between p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 hover:border-sky-500/40 hover:bg-zinc-900/80 transition-all cursor-pointer"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-4 mb-4">
-                  <div className="flex items-center gap-3">
-                    <span className="w-9 h-9 rounded-xl bg-zinc-950 border border-zinc-800 group-hover:border-sky-500/40 flex items-center justify-center text-xs font-mono text-sky-400">
-                      0{index + 1}
-                    </span>
-                    <div>
-                      <h3 className="text-lg font-semibold text-white group-hover:text-sky-300 transition-colors">
-                        {project.title}
-                      </h3>
-                      {project.subtitle && (
-                        <p className="text-xs font-mono text-zinc-500 mt-0.5">
-                          {project.subtitle}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {project.url && (
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="p-2 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-colors"
-                      title={`Open ${project.title} on GitHub`}
-                      aria-label={`Open ${project.title} on GitHub`}
-                    >
-                      <FiArrowUpRight size={16} />
-                    </a>
-                  )}
-                </div>
-
-                <p className="text-sm text-zinc-400 leading-relaxed mb-6">
-                  {project.description}
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between gap-3 pt-4 border-t border-zinc-800/60">
-                <div className="flex flex-wrap gap-1.5">
-                  {techList.map((t, i) => (
-                    <span
-                      key={i}
-                      className="text-[11px] font-mono bg-zinc-950 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded-md"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.article>
-          )
-        })}
+              project={project}
+              index={index}
+              onSelect={setActiveProject}
+            />
+          ))}
+        </AnimatePresence>
       </motion.div>
 
       {/* Project Detail Modal */}

@@ -145,9 +145,11 @@ function App() {
         <AnimatePresence>
           {showBackToTop && (
             <motion.button
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 16, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.9 }}
+              whileHover={{ y: -3, scale: 1.06 }}
+              whileTap={{ scale: 0.94 }}
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 hover:border-sky-500/50 text-zinc-300 hover:text-white flex items-center justify-center shadow-xl backdrop-blur-md transition-colors cursor-pointer"
               aria-label="Back to top"

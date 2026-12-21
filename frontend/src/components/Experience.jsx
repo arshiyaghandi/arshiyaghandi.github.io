@@ -20,7 +20,15 @@ export default function Experience({ experiences }) {
         </h2>
       </motion.div>
 
-      <div className="relative pl-6 sm:pl-8 border-l border-zinc-800 space-y-8">
+      <div className="relative pl-6 sm:pl-8 space-y-8">
+        {/* Animated Timeline Line */}
+        <motion.div
+          initial={{ scaleY: 0 }}
+          whileInView={{ scaleY: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-sky-400/70 via-zinc-700 to-transparent origin-top"
+        />
         {experiences.map((exp, index) => (
           <motion.article
             key={index}
@@ -28,12 +36,14 @@ export default function Experience({ experiences }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: index * 0.1 }}
+            whileHover={{ y: -2 }}
             className="relative group"
           >
-            {/* Timeline Node */}
-            <span className="absolute -left-[31px] sm:-left-[39px] top-6 w-3.5 h-3.5 rounded-full bg-zinc-950 border-2 border-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.5)]" />
+            {/* Timeline Node with Pulse */}
+            <span className="absolute -left-[31px] sm:-left-[39px] top-6 w-3.5 h-3.5 rounded-full bg-sky-400/30 animate-ping" />
+            <span className="absolute -left-[31px] sm:-left-[39px] top-6 w-3.5 h-3.5 rounded-full bg-zinc-950 border-2 border-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.6)]" />
 
-            <div className="p-6 sm:p-7 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 group-hover:border-zinc-700 transition-colors">
+            <div className="p-6 sm:p-7 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 group-hover:border-sky-500/30 group-hover:bg-zinc-900/75 transition-all">
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
                 <div>
                   <h3 className="text-lg sm:text-xl font-semibold text-white">
@@ -64,15 +74,19 @@ export default function Experience({ experiences }) {
               {exp.description && exp.description.length > 0 && (
                 <ul className="space-y-3">
                   {exp.description.map((item, idx) => (
-                    <li
+                    <motion.li
                       key={idx}
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.35, delay: 0.15 + idx * 0.08 }}
                       className="flex items-start gap-3 text-sm text-zinc-300 leading-relaxed"
                     >
                       <span className="mt-1 w-4 h-4 rounded-full bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shrink-0">
                         <FiCheck size={10} />
                       </span>
                       <span>{item}</span>
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
               )}
